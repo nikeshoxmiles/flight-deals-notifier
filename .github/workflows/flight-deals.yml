@@ -27,8 +27,12 @@ jobs:
       
       - name: 運行飛行交易搜尋
         env:
-          KIWI_API_KEY: ${{ secrets.KIWI_API_KEY }}
+          AMADEUS_API_KEY: ${{ secrets.AMADEUS_API_KEY }}
+          AMADEUS_API_SECRET: ${{ secrets.AMADEUS_API_SECRET }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           NOTIFY_EMAIL: ${{ secrets.NOTIFY_EMAIL }}
+          FLIGHT_ORIGIN: ${{ secrets.FLIGHT_ORIGIN || 'TPE' }}
+          FLIGHT_DESTINATION: ${{ secrets.FLIGHT_DESTINATION || 'NRT' }}
+          MAX_PRICE: ${{ secrets.MAX_PRICE || '10000' }}
         run: python main.py
